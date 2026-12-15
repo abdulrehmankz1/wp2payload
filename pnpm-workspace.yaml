@@ -5,8 +5,12 @@ allowBuilds:
 # Dev-only advisories (Payload admin UI and test tooling; never shipped to users). Raise the
 # floor to the patched release; drop an entry once its parent package requires the fix itself.
 overrides:
-  dompurify: '>=3.4.17'
+  dompurify: '>=3.5.0'
   happy-dom: '>=21.0.4'
   # Under @payloadcms/db-mongodb (MongoDB integration tests); Payload 3.94 itself requires 8.24.7.
   mongoose: '^8.24.7'
+  # Fixes the timeout reply leak (GHSA, < 6.22). mongoose 8 pins ~6.20 and Payload 3.9x needs mongoose 8; driver 7
+  # (the only line with the SRV and OIDC fixes) breaks the MongoDB integration tests. Test infra only.
+  mongodb: '^6.22.0'
+  ws: '>=8.23.0'
   next: '>=16.4.5'
