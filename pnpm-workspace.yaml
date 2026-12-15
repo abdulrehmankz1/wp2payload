@@ -9,7 +9,8 @@ overrides:
   happy-dom: '>=21.0.4'
   # Under @payloadcms/db-mongodb (MongoDB integration tests); Payload 3.94 itself requires 8.24.7.
   mongoose: '^8.24.7'
-  # Driver fixes for GHSA SRV redirect / OIDC / timeout leaks; mongoose 8 pins ~6.20 (none of those fixes are
-  # in 6.x except the timeout one), so force 7.9. Test infra only (MongoDB integration tests).
-  mongodb: '^7.9.0'
+  # Fixes the timeout reply leak (GHSA, < 6.22). mongoose 8 pins ~6.20 and Payload 3.9x needs mongoose 8; driver 7
+  # (the only line with the SRV and OIDC fixes) breaks the MongoDB integration tests. Test infra only.
+  mongodb: '^6.22.0'
+  ws: '>=8.23.0'
   next: '>=16.4.5'
