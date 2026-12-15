@@ -11,3 +11,13 @@ reason = "esbuild <0.25 under drizzle-kit (@payloadcms/db-sqlite, tests only); a
 id = "GHSA-gcqx-w48m-w2h4"
 ignoreUntil = 2027-01-31
 reason = "deepmerge inside payload (dev and peer dependency, the user's own install); no patched release yet"
+
+[[IgnoredVulns]]
+id = "GHSA-qmhq-mh7j-xr7c"
+ignoreUntil = 2027-01-31
+reason = "mongodb 6.x under mongoose 8 (@payloadcms/db-mongodb, MongoDB integration tests only); SRV redirect needs a mongodb+srv URI and our tests use a local server. Fixed only in driver 7.8, which breaks mongoose 8, and Payload requires mongoose 8"
+
+[[IgnoredVulns]]
+id = "GHSA-c5cf-gf4q-92vj"
+ignoreUntil = 2027-01-31
+reason = "mongodb 6.x under mongoose 8 (tests only); OIDC auth is never configured. Fixed only in driver 7.9, which breaks mongoose 8, and Payload requires mongoose 8"
