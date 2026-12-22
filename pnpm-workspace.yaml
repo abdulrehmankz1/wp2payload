@@ -12,5 +12,7 @@ overrides:
   # Fixes the timeout reply leak (GHSA, < 6.22). mongoose 8 pins ~6.20 and Payload 3.9x needs mongoose 8; driver 7
   # (the only line with the SRV and OIDC fixes) breaks the MongoDB integration tests. Test infra only.
   mongodb: '^6.22.0'
+  # Dev server RCE (GHSA-p4f5-76q4-ffq7, fixed in 8.3.7); vite only comes in through vitest.
+  vite: '>=8.3.7'
   ws: '>=8.23.0'
   next: '>=16.4.5'
