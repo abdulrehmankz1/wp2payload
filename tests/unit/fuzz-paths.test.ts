@@ -1,4 +1,4 @@
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
 import { normaliseSlug } from '../../src/extractors/rest/decode.js'
 import { MAX_HEAD_CHARS, parseRankMathHead } from '../../src/extractors/rest/rankmath.js'

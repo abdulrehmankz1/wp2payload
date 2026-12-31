@@ -20,7 +20,7 @@ Severity decides the exit code with `--fail-on-security <level>`. Actions: `remo
 | `SEC_OBFUSCATED` | medium | quarantined | Long base64 runs or obfuscated script such as `eval(` or `atob(` |
 | `SEC_FORGED_EMBED` | medium | quarantined | A `<wp2p-embed>` placeholder that the sanitizer did not write |
 | `SEC_SCAN_UNSTABLE` | high | quarantined | Markup kept changing under the security scan; the whole block was dropped |
-| `SEC_NESTING_LIMIT` | high | quarantined | Markup nested more than 4096 levels deep; dropped without parsing |
+| `SEC_NESTING_LIMIT` | high | quarantined | Markup nested more than 1000 levels deep; dropped without parsing |
 | `SEC_MARKUP_LIMIT` | high | quarantined | Markup too costly to parse safely; dropped without parsing |
 | `SEC_HIDDEN_TEXT` | low | flagged | Hidden text without links, kept (often an accordion or tab) |
 | `SEC_LINK_HEAVY` | low | flagged | Far more external links than the site's median post |

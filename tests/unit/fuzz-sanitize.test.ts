@@ -1,5 +1,5 @@
 import { isText, type AnyNode } from 'domhandler'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import { parseDocument } from 'htmlparser2'
 import { describe, expect, it } from 'vitest'
 import type { IRDocument } from '../../src/ir/types.js'
