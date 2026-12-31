@@ -84,7 +84,7 @@ Other rules:
   blocks. Other iframes are quarantined.
 - Titles, excerpts, alt text, captions and SEO fields become plain text, with entities decoded
   once and all markup removed.
-- Markup nested more than 4096 levels deep, or too costly to parse, is dropped without parsing.
+- Markup nested more than 1000 levels deep, or too costly to parse, is dropped without parsing.
 
 ## Spam and injection detection
 

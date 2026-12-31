@@ -222,7 +222,7 @@ describe('allowlist and links (AC-B2)', () => {
 
   it('handles deep nesting without recursion, and refuses hostile depth unparsed', () => {
     const nest = (n: number) => '<div>'.repeat(n) + '<a href="https://x.example/" style="display:none">x</a>' + '</div>'.repeat(n)
-    const r = run(nest(1000))
+    const r = run(nest(900))
     expect(r.findings.map((f) => f.code)).toEqual(['SEC_HIDDEN_LINKS'])
     expect(r.html).toBe('')
     // The parsers' stacks grow quadratically with depth: past the limit nothing is parsed.
@@ -368,8 +368,8 @@ describe('linear time on hostile input (S04-05)', () => {
 
   it('nested hidden containers are judged once, at the outermost', () => {
     const nested = (n: number) => '<div style="display:none">'.repeat(n) + 'text' + '</div>'.repeat(n)
-    expect(timed(() => expect(run(nested(1000)).findings.map((f) => f.code)).toEqual(['SEC_HIDDEN_TEXT']))).toBeLessThan(3000)
-    const farm = '<div style="display:none">'.repeat(1000) + '<a href="https://s.example/">s</a>' + '</div>'.repeat(1000)
+    expect(timed(() => expect(run(nested(900)).findings.map((f) => f.code)).toEqual(['SEC_HIDDEN_TEXT']))).toBeLessThan(3000)
+    const farm = '<div style="display:none">'.repeat(900) + '<a href="https://s.example/">s</a>' + '</div>'.repeat(900)
     expect(timed(() => expect(scanDocument(farm, OPTS).findings.map((f) => f.detail)).toEqual(['1 link in hidden <div> (display:none)']))).toBeLessThan(3000)
     // 20k deep is past the nesting limit: refused in linear time.
     expect(timed(() => expect(run(nested(20_000)).findings.map((f) => f.code)).toEqual(['SEC_NESTING_LIMIT']))).toBeLessThan(3000)
@@ -389,8 +389,8 @@ describe('linear time on hostile input (S04-05)', () => {
   })
 
   it('a parse-work backstop refuses shallow-but-costly input (R-02)', () => {
-    // 4000 deep (under the nesting limit) plus 60k stray end tags, each scanning the whole stack.
-    const html = '<div>'.repeat(4000) + '</x>'.repeat(60_000)
+    // 900 deep (under the nesting limit) plus 250k stray end tags, each scanning the whole stack.
+    const html = '<div>'.repeat(900) + '</x>'.repeat(250_000)
     let codes: string[] = []
     expect(timed(() => { codes = run(html).findings.map((f) => f.code) })).toBeLessThan(3000)
     expect(codes).toEqual(['SEC_MARKUP_LIMIT'])

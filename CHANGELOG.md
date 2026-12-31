@@ -48,7 +48,9 @@ Report codes are described in [docs/reference/codes.md](docs/reference/codes.md)
 
 - Raised the `next` override to `>=16.4.5` for GHSA-mfr8-8qww-v76h. `next` is only a development
   dependency (through Payload) and is not installed with wp2payload.
-- Dependency updates, including `sanitize-html` 2.18.2.
+- Dependency updates, including `sanitize-html` 2.19.0.
+- Markup nested more than 1000 levels deep (was 4096) is quarantined as `SEC_NESTING_LIMIT`.
+  `sanitize-html` 2.19 stops at 1000 levels and dropped the rest without a finding.
 
 ## [0.3.0] - 2026-11-05
 

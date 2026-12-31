@@ -1,5 +1,5 @@
 import { isTag, type AnyNode, type Element } from 'domhandler'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import { parseDocument } from 'htmlparser2'
 
 // Shared settings and arbitraries for the property-based fuzz tests (doc 12.14).

@@ -12,8 +12,11 @@ import { Tokenizer } from 'htmlparser2'
 //   backstop: even if the replay drifts from the Parser, the input is refused once the work it
 //   would plausibly cost passes the budget.
 
-/** Inputs nested deeper than this are not parsed (fail closed). Real posts stay far below. */
-export const MAX_NESTING = 4096
+/**
+ * Inputs nested deeper than this are not parsed (fail closed). Real posts stay far below.
+ * Not above sanitize-html's own limit (1000 since 2.19): past it, it drops the rest without a finding.
+ */
+export const MAX_NESTING = 1000
 /** Parser work budget (sum of stack depths over all tags). Measured ~1 ns per step: ~0.2 s per parse. */
 export const MAX_PARSE_WORK = 200_000_000
 
