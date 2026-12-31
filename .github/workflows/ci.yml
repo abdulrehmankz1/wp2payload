@@ -62,6 +62,11 @@ jobs:
           docker exec mongo mongosh --quiet --eval 'rs.initiate({ _id: "rs0", members: [{ _id: 0, host: "127.0.0.1:27017" }] })'
           docker exec mongo mongosh --quiet --eval 'for (let i = 0; !db.hello().isWritablePrimary; i++) { if (i > 120) quit(1); sleep(500) }'
       - run: pnpm test:int
+      - name: Show why MongoDB failed
+        if: failure()
+        run: |
+          docker inspect --format 'status={{.State.Status}} exit={{.State.ExitCode}} oom={{.State.OOMKilled}}' mongo
+          docker logs --tail 50 mongo
       - name: Stop MongoDB
         if: always()
         run: docker rm --force mongo
